@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import * as L from './logic.js';
+test('six dice always add up to six', () => { for (let i = 0; i < 2000; i++) assert.equal(L.count(L.roll()).reduce((a, b) => a + b), 6); });
+test('all 46656 rolls give back about 97 of every 100 chips', () => { let t = 0; for (let k = 0; k < 6 ** 6; k++) { let q = k; const d = Array.from({ length: 6 }, () => { const x = q % 6; q = Math.floor(q / 6); return x; }); t += L.settle(d, [100, 0, 0, 0, 0, 0]); } const back = t / 6 ** 6; console.log('back', back); assert.ok(back > 95 && back < 99); });
+test('one match pays nothing and several signs can win', () => { assert.equal(L.settle([0, 0, 1, 1, 2, 3], [10, 10, 10, 0, 0, 0]), 60); assert.equal(L.settle([5, 5, 5, 5, 5, 5], [0, 0, 0, 0, 0, 1]), 100); });
